@@ -1,1 +1,152 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>お菓子の王国建設ゲーム</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>🍬 お菓子王国 お菓子の王国建設ゲーム</h1><p class="sub">okashi-kingdom</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>お菓子王国</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#2d1040,#1a0a28);color:#f5d0fe;min-height:100vh}
+.c{max-width:540px;margin:0 auto;padding:12px}
+h1{text-align:center;font-size:1.5rem;padding:8px 0;background:linear-gradient(135deg,#f472b6,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.bi{background:rgba(244,114,182,.08);border:1px solid rgba(244,114,182,.15);border-radius:10px;padding:8px;text-align:center}
+.bl{font-size:.6rem;color:#f472b6}.bv{font-size:1rem;font-weight:700;color:#f9a8d4}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:10px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(244,114,182,.12);border-radius:10px;cursor:pointer;font-size:.78rem;font-weight:600;transition:all .2s}
+.tab.active{background:rgba(244,114,182,.15);border-color:rgba(244,114,182,.4);color:#f9a8d4}
+.panel{background:rgba(255,255,255,.03);border:1px solid rgba(244,114,182,.1);border-radius:14px;padding:14px;margin-bottom:12px}
+.panel h2{font-size:.85rem;color:#f472b6;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(244,114,182,.1);border-radius:12px;padding:12px;text-align:center;cursor:pointer;transition:all .25s;user-select:none}
+.card:hover{border-color:rgba(244,114,182,.4);transform:translateY(-2px)}
+.card:active{transform:scale(.95)}
+.card-e{font-size:2rem}.card-n{font-size:.75rem;font-weight:600;margin-top:2px}
+.card-d{font-size:.6rem;color:#d8b4fe;margin-top:2px}
+.card-cost{font-size:.6rem;color:#f472b6;margin-top:2px}
+.auto{font-size:.65rem;color:#4ade80;margin-top:2px}
+.kingdom-map{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
+.km-tile{aspect-ratio:1;background:rgba(244,114,182,.06);border:1px solid rgba(244,114,182,.1);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;transition:all .2s}
+.km-tile:hover{background:rgba(244,114,182,.12)}
+.km-tile span{font-size:.5rem;color:#d8b4fe}
+.trade{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border-radius:10px;padding:10px;margin-bottom:8px}
+.trade-e{font-size:2rem}.trade-info{flex:1;font-size:.8rem}
+.trade-name{font-weight:600}.trade-d{font-size:.7rem;color:#d8b4fe}
+.btn{border:none;padding:6px 14px;border-radius:8px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:inherit;color:#fff;transition:all .2s}
+.btn:active{transform:scale(.95)}
+.btn-make{background:linear-gradient(135deg,#ec4899,#be185d)}
+.btn-trade{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.btn-click{background:linear-gradient(135deg,#f472b6,#db2777);width:100%;padding:16px;font-size:1.1rem;border-radius:14px;margin-bottom:12px;position:relative;overflow:hidden}
+.btn-click::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%);animation:shimmer 2s infinite}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+.float{position:fixed;pointer-events:none;font-size:1.2rem;animation:floatUp 1s ease-out forwards;z-index:99}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}
+</style></head><body>
+<div class="c">
+<h1>お菓子王国</h1>
+<div class="bar">
+<div class="bi"><div class="bl">砂糖</div><div class="bv" id="sugar">0</div></div>
+<div class="bi"><div class="bl">お菓子</div><div class="bv" id="sweets">0</div></div>
+<div class="bi"><div class="bl">コイン</div><div class="bv" id="coins">50</div></div>
+<div class="bi"><div class="bl">領土</div><div class="bv" id="territory">1</div></div>
+</div>
+<button class="btn btn-click" onclick="clickSugar(event)">砂糖を集める (+<span id="clickPow">1</span>)</button>
+<div class="tabs">
+<div class="tab active" onclick="switchTab(0)">製造</div>
+<div class="tab" onclick="switchTab(1)">王国</div>
+<div class="tab" onclick="switchTab(2)">貿易</div>
+<div class="tab" onclick="switchTab(3)">強化</div>
+</div>
+<div id="view"></div>
+</div>
+<script>
+const recipes=[
+  {name:'キャンディ',emoji:'🍬',sugar:5,value:3},
+  {name:'チョコレート',emoji:'🍫',sugar:10,value:8},
+  {name:'ケーキ',emoji:'🎂',sugar:25,value:20},
+  {name:'マカロン',emoji:'🧁',sugar:15,value:12},
+  {name:'ドーナツ',emoji:'🍩',sugar:8,value:5},
+  {name:'アイスクリーム',emoji:'🍦',sugar:12,value:10}
+];
+const blds=[
+  {name:'砂糖畑',emoji:'🌾',coins:50,effect:'autoSugar',val:1,desc:'砂糖+1/秒'},
+  {name:'お菓子工場',emoji:'🏭',coins:100,effect:'autoSweet',val:1,desc:'自動製造'},
+  {name:'チョコの泉',emoji:'⛲',coins:200,effect:'autoSugar',val:3,desc:'砂糖+3/秒'},
+  {name:'ケーキ城',emoji:'🏰',coins:500,effect:'territory',val:1,desc:'領土+1'}
+];
+const upgrades=[
+  {name:'クリック強化',emoji:'👆',coins:30,effect:'clickPow',desc:'クリック+1',repeatable:true},
+  {name:'販売スキル',emoji:'📈',coins:80,effect:'sellMult',desc:'販売価格UP',repeatable:true},
+  {name:'自動収穫機',emoji:'🤖',coins:150,effect:'autoSugar',desc:'砂糖+2/秒'},
+  {name:'魔法のオーブン',emoji:'✨',coins:200,effect:'autoSweet',desc:'自動製造+1'}
+];
+const traders=[
+  {name:'チョコランド王',emoji:'👑',want:'チョコレート',qty:5,reward:100,desc:'チョコ5個で100コイン'},
+  {name:'キャンディ商人',emoji:'🧙',want:'キャンディ',qty:10,reward:80,desc:'キャンディ10個で80コイン'},
+  {name:'ケーキ姫',emoji:'👸',want:'ケーキ',qty:3,reward:150,desc:'ケーキ3個で150コイン'}
+];
+let g={sugar:0,sweets:{},coins:50,territory:1,clickPow:1,sellMult:1,autoSugar:0,autoSweet:0,tab:0,
+  map:Array(16).fill(null),totalSweets:0};
+g.map[0]={emoji:'🏠',name:'王宮'};
+function up(){
+  document.getElementById('sugar').textContent=Math.floor(g.sugar);
+  let ts=0;Object.values(g.sweets).forEach(v=>ts+=v);
+  document.getElementById('sweets').textContent=ts;g.totalSweets=ts;
+  document.getElementById('coins').textContent=g.coins;
+  document.getElementById('territory').textContent=g.territory;
+  document.getElementById('clickPow').textContent=g.clickPow;
+}
+function switchTab(t){g.tab=t;document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',i===t));render()}
+function clickSugar(e){
+  g.sugar+=g.clickPow;
+  const f=document.createElement('div');f.className='float';f.textContent='+'+g.clickPow;
+  f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';
+  document.body.appendChild(f);setTimeout(()=>f.remove(),1000);
+  up();
+}
+function render(){
+  up();const v=document.getElementById('view');
+  if(g.tab===0){
+    v.innerHTML=`<div class="panel"><h2>お菓子を作る</h2><div class="grid">${recipes.map((r,i)=>`<div class="card" onclick="make(${i})"><div class="card-e">${r.emoji}</div><div class="card-n">${r.name}</div><div class="card-d">砂糖${r.sugar} → ${r.value}コイン</div><div class="card-cost">所持: ${g.sweets[r.name]||0}個</div></div>`).join('')}</div></div>
+    <div class="panel"><h2>販売する</h2><div class="grid">${recipes.filter(r=>(g.sweets[r.name]||0)>0).map((r,i)=>`<div class="card" onclick="sell('${r.name}')"><div class="card-e">${r.emoji}</div><div class="card-n">${r.name}を売る</div><div class="card-d">+${Math.floor(r.value*g.sellMult)}コイン</div></div>`).join('')||'<div style="grid-column:1/-1;text-align:center;color:#94a3b8;font-size:.8rem;padding:10px">まだお菓子がありません</div>'}</div></div>`;
+  }else if(g.tab===1){
+    v.innerHTML=`<div class="panel"><h2>お菓子王国マップ</h2><div class="kingdom-map">${g.map.map((t,i)=>{
+      if(i>=g.territory*4)return`<div class="km-tile" style="opacity:.3">🔒<span>未開拓</span></div>`;
+      if(t)return`<div class="km-tile">${t.emoji}<span>${t.name}</span></div>`;
+      return`<div class="km-tile" onclick="buildOn(${i})">🌿<span>空き地</span></div>`;
+    }).join('')}</div></div>
+    <div class="panel"><h2>建設</h2><div class="grid2">${blds.map((b,i)=>`<div class="card" onclick="buildBld(${i})"><div class="card-e">${b.emoji}</div><div class="card-n">${b.name}</div><div class="card-d">${b.desc}</div><div class="card-cost">${b.coins}コイン</div></div>`).join('')}</div></div>`;
+  }else if(g.tab===2){
+    v.innerHTML=`<div class="panel"><h2>貿易</h2>${traders.map((t,i)=>`<div class="trade"><div class="trade-e">${t.emoji}</div><div class="trade-info"><div class="trade-name">${t.name}</div><div class="trade-d">${t.desc}</div></div><button class="btn btn-trade" onclick="trade(${i})">取引</button></div>`).join('')}</div>`;
+  }else{
+    v.innerHTML=`<div class="panel"><h2>強化</h2><div class="grid2">${upgrades.map((u,i)=>`<div class="card" onclick="upgrade(${i})"><div class="card-e">${u.emoji}</div><div class="card-n">${u.name}</div><div class="card-d">${u.desc}</div><div class="card-cost">${u.coins}コイン</div></div>`).join('')}</div></div>
+    <div class="panel"><h2>自動生産</h2><div style="font-size:.8rem;color:#d8b4fe">砂糖: +${g.autoSugar}/秒 | 自動製造: ${g.autoSweet>0?'ON':'OFF'}</div></div>`;
+  }
+}
+function make(i){const r=recipes[i];if(g.sugar<r.sugar)return;g.sugar-=r.sugar;g.sweets[r.name]=(g.sweets[r.name]||0)+1;render()}
+function sell(name){const r=recipes.find(x=>x.name===name);if(!g.sweets[name])return;g.sweets[name]--;g.coins+=Math.floor(r.value*g.sellMult);render()}
+let pendBld=null;
+function buildBld(i){const b=blds[i];if(g.coins<b.coins)return;pendBld=b;g.tab=1;switchTab(1)}
+function buildOn(i){
+  if(!pendBld)return;
+  if(i>=g.territory*4)return;
+  g.coins-=pendBld.coins;g.map[i]={emoji:pendBld.emoji,name:pendBld.name};
+  if(pendBld.effect==='autoSugar')g.autoSugar+=pendBld.val;
+  if(pendBld.effect==='autoSweet')g.autoSweet+=pendBld.val;
+  if(pendBld.effect==='territory')g.territory=Math.min(4,g.territory+1);
+  pendBld=null;render();
+}
+function trade(i){const t=traders[i];if((g.sweets[t.want]||0)<t.qty)return;g.sweets[t.want]-=t.qty;g.coins+=t.reward;render()}
+function upgrade(i){
+  const u=upgrades[i];if(g.coins<u.coins)return;g.coins-=u.coins;
+  if(u.effect==='clickPow')g.clickPow++;
+  if(u.effect==='sellMult')g.sellMult+=.5;
+  if(u.effect==='autoSugar')g.autoSugar+=2;
+  if(u.effect==='autoSweet')g.autoSweet++;
+  if(!u.repeatable)upgrades.splice(i,1);
+  render();
+}
+// idle loop
+setInterval(()=>{
+  if(g.autoSugar>0)g.sugar+=g.autoSugar/10;
+  if(g.autoSweet>0&&g.sugar>=5){g.sugar-=5;const r=recipes[Math.floor(Math.random()*recipes.length)];g.sweets[r.name]=(g.sweets[r.name]||0)+1}
+  up();
+},100);
+render();
+</script></body></html>
