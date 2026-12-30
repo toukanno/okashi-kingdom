@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結するお菓子王国アプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/okashi-kingdom/
+
+## ライセンス
+
+[MIT License](LICENSE)
